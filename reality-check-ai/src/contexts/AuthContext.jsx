@@ -32,7 +32,7 @@ export function AuthProvider({ children }) {
     }
   }
 
-  const signOut = async () => {
+  const logout = async () => {
     try {
       setError(null)
       setUser(null)
@@ -48,7 +48,7 @@ export function AuthProvider({ children }) {
     error,
     signIn,
     signUp,
-    signOut,
+    logout,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
