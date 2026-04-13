@@ -1,4 +1,5 @@
 import { createContext, useState, useEffect } from 'react'
+import { onAuthChange, logout as firebaseLogout } from '../services/authService'
 
 export const AuthContext = createContext(null)
 
@@ -8,37 +9,19 @@ export function AuthProvider({ children }) {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    // Initialize auth state
-    setLoading(false)
+    const unsubscribe = onAuthChange((currentUser) => {
+      setUser(currentUser)
+      setLoading(false)
+    })
+    return () => unsubscribe()
   }, [])
-
-  const signIn = async (email, password) => {
-    try {
-      setError(null)
-      // Auth logic will be implemented here
-    } catch (err) {
-      setError(err.message)
-      throw err
-    }
-  }
-
-  const signUp = async (email, password) => {
-    try {
-      setError(null)
-      // Auth logic will be implemented here
-    } catch (err) {
-      setError(err.message)
-      throw err
-    }
-  }
 
   const logout = async () => {
     try {
-      setError(null)
+      await firebaseLogout()
       setUser(null)
     } catch (err) {
       setError(err.message)
-      throw err
     }
   }
 
@@ -46,8 +29,6 @@ export function AuthProvider({ children }) {
     user,
     loading,
     error,
-    signIn,
-    signUp,
     logout,
   }
 
