@@ -18,8 +18,15 @@ deepfake-backend/weights/
 # Logs
 deepfake-backend/logs/
 
-# Plot images
+# Images
 *.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.ico
+*.svg
 
 # Archives
 *.tar.gz
@@ -35,3 +42,10 @@ node_modules/
 # OS
 .DS_Store
 Thumbs.db
+
+# Reports & docs
+reportcontext.txt
+docs/
+
+# Claude Code
+.claude/
