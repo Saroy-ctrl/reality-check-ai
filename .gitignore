@@ -44,7 +44,7 @@ node_modules/
 Thumbs.db
 
 # Reports & docs
-reportcontext.txt
+report_context.txt
 docs/
 
 # Claude Code
