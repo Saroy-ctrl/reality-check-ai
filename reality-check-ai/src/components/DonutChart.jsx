@@ -93,7 +93,7 @@ export default function DonutChart({ realPercent = 83, size = 300 }) {
             fontSize: 56,
             fontFamily: "'Playfair Display', serif",
             fontWeight: 800,
-            fontStyle: 'italic',
+            fontStyle: 'normal',
           }}
         >
           {Math.round(animated)}%

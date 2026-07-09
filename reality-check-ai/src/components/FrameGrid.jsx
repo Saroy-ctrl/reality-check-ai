@@ -1,6 +1,9 @@
 import { COLORS } from '../utils/constants'
 
-export default function FrameGrid({ frameCount, analyzedCount, isFake }) {
+export default function FrameGrid({ frameCount, analyzedCount, isFake, attentionWeights }) {
+  // Threshold = mean weight; frames above it are flagged as anomalous
+  const meanWeight = attentionWeights ? 1 / frameCount : null
+
   return (
     <div>
       <div
@@ -12,28 +15,48 @@ export default function FrameGrid({ frameCount, analyzedCount, isFake }) {
       >
         {Array.from({ length: frameCount }).map((_, i) => {
           const analyzed = i < analyzedCount
-          const suspicious =
-            analyzed && isFake && (i % 4 === 1 || i % 7 === 2)
+
+          let suspicious, bgOpacity, borderOpacity
+          if (attentionWeights && attentionWeights[i] !== undefined) {
+            // Real attention weights from the model
+            const w = attentionWeights[i]
+            suspicious = analyzed && isFake && w > meanWeight
+            // Scale intensity by how much the weight exceeds the mean
+            const intensity = suspicious ? Math.min((w - meanWeight) / meanWeight, 1) : 0
+            bgOpacity = suspicious ? 0.12 + intensity * 0.25 : 0.12
+            borderOpacity = suspicious ? 0.35 + intensity * 0.45 : 0.18
+          } else {
+            // Fallback during analysis (no weights yet)
+            suspicious = false
+            bgOpacity = 0.12
+            borderOpacity = 0.18
+          }
 
           return (
             <div
               key={i}
+              title={
+                attentionWeights && attentionWeights[i] !== undefined
+                  ? `Frame ${i + 1} · attention ${(attentionWeights[i] * 100).toFixed(2)}%`
+                  : undefined
+              }
               style={{
                 aspectRatio: '16/9',
                 borderRadius: 3,
                 background: suspicious
-                  ? COLORS.dangerDim
+                  ? `rgba(255,77,106,${bgOpacity})`
                   : analyzed
-                    ? 'rgba(0,229,160,0.12)'
+                    ? `rgba(0,229,160,${bgOpacity})`
                     : 'rgba(255,255,255,0.03)',
                 border: `1px solid ${
                   suspicious
-                    ? 'rgba(255,77,106,0.35)'
+                    ? `rgba(255,77,106,${borderOpacity})`
                     : analyzed
-                      ? 'rgba(0,229,160,0.18)'
+                      ? `rgba(0,229,160,${borderOpacity})`
                       : COLORS.borderSubtle
                 }`,
                 transition: 'all 0.3s',
+                cursor: attentionWeights ? 'default' : undefined,
               }}
             />
           )

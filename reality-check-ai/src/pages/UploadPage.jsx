@@ -1,13 +1,20 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { COLORS } from '../utils/constants'
 import DropZone from '../components/DropZone'
 import InfoCard from '../components/InfoCard'
 
 export default function UploadPage({ onFileSelect }) {
+  const [selectedFile, setSelectedFile] = useState(null)
   const navigate = useNavigate()
 
   const handleFileSelect = (file) => {
+    setSelectedFile(file)
     onFileSelect(file)
+  }
+
+  const handleStartAnalysis = () => {
+    if (!selectedFile) return
     navigate('/analysis')
   }
 
@@ -28,7 +35,7 @@ export default function UploadPage({ onFileSelect }) {
           fontFamily: "'Playfair Display', serif",
           fontSize: 46,
           fontWeight: 800,
-          fontStyle: 'italic',
+
           color: COLORS.text,
           textAlign: 'center',
           marginBottom: 12,
@@ -52,6 +59,29 @@ export default function UploadPage({ onFileSelect }) {
       {/* Drop Zone */}
       <div className="animate-fade-in-up-delay-2">
         <DropZone onFileSelect={handleFileSelect} />
+        {selectedFile && (
+          <div
+            style={{
+              marginTop: 16,
+              padding: '12px 20px',
+              borderRadius: 10,
+              background: 'rgba(0,229,160,0.08)',
+              border: `1px solid ${COLORS.border}`,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              fontFamily: "'Outfit', sans-serif",
+              fontSize: 14,
+              color: COLORS.accent,
+            }}
+          >
+            <span>✓</span>
+            <span style={{ color: COLORS.text, fontWeight: 600 }}>{selectedFile.name}</span>
+            <span style={{ color: COLORS.textMuted, marginLeft: 'auto', fontSize: 12 }}>
+              {(selectedFile.size / 1024 / 1024).toFixed(1)} MB
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Info Cards */}
@@ -80,32 +110,34 @@ export default function UploadPage({ onFileSelect }) {
       {/* Start Analysis CTA */}
       <button
         className="animate-fade-in-up-delay-4"
-        onClick={() => navigate('/analysis')}
+        onClick={handleStartAnalysis}
+        disabled={!selectedFile}
         style={{
           fontFamily: "'Outfit', sans-serif",
           fontSize: 20,
           fontWeight: 700,
-          color: COLORS.bgDark,
-          background: COLORS.accent,
+          color: selectedFile ? COLORS.bgDark : COLORS.textMuted,
+          background: selectedFile ? COLORS.accent : 'rgba(255,255,255,0.07)',
           border: 'none',
           borderRadius: 12,
           padding: '18px 80px',
-          cursor: 'pointer',
+          cursor: selectedFile ? 'pointer' : 'not-allowed',
           marginTop: 36,
           display: 'flex',
           alignItems: 'center',
           gap: 10,
-          boxShadow: '0 6px 30px rgba(0,229,160,0.3)',
-          transition: 'transform 0.2s',
+          boxShadow: selectedFile ? '0 6px 30px rgba(0,229,160,0.3)' : 'none',
+          transition: 'transform 0.2s, background 0.2s',
+          opacity: selectedFile ? 1 : 0.5,
         }}
-        onMouseEnter={(e) =>
-          (e.target.style.transform = 'translateY(-2px)')
-        }
-        onMouseLeave={(e) =>
-          (e.target.style.transform = 'translateY(0)')
-        }
+        onMouseEnter={(e) => {
+          if (selectedFile) e.currentTarget.style.transform = 'translateY(-2px)'
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = 'translateY(0)'
+        }}
       >
-        Start Analysis →
+        {selectedFile ? 'Start Analysis →' : 'Select a file to continue'}
       </button>
     </div>
   )

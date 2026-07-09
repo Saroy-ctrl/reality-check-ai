@@ -37,7 +37,7 @@ export default function AnimatedStat({ value, label }) {
           fontFamily: "'Playfair Display', serif",
           fontSize: 38,
           fontWeight: 800,
-          fontStyle: 'italic',
+          fontStyle: 'normal',
           color: COLORS.accent,
           lineHeight: 1.1,
           minHeight: '1.1em',

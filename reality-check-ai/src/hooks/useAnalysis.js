@@ -66,6 +66,7 @@ export default function useAnalysis(file, onComplete) {
         facesDetected: result.faces_detected,
         attentionWeights: result.attention_weights,
         processingTime: result.processing_time_ms,
+        modelInfo: result.model_info,
       });
     } catch (error) {
       console.error("Analysis failed:", error);

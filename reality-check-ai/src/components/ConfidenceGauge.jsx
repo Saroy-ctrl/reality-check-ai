@@ -90,7 +90,7 @@ export default function ConfidenceGauge({ score, isFake }) {
             fontSize: 44,
             fontFamily: "'Playfair Display', serif",
             fontWeight: 800,
-            fontStyle: 'italic',
+            fontStyle: 'normal',
           }}
         >
           {val.toFixed(1)}%

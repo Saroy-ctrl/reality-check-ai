@@ -16,10 +16,12 @@ export default function ResultPage({ result, onReset }) {
     navigate('/upload')
   }
 
+  const modelLabel = result.modelInfo?.backbone?.includes('b3') ? 'EN-B3' : 'EN-B4'
+
   const stats = [
     { label: 'Frames Analyzed', value: String(result.frames), sub: 'uniform sampling' },
-    { label: 'Faces Detected', value: String(result.facesDetected || 28), sub: 'RetinaFace' },
-    { label: 'Model', value: 'EN-B4', sub: '+ Attn-LSTM' },
+    { label: 'Faces Detected', value: String(result.facesDetected ?? '—'), sub: 'Haar cascade' },
+    { label: 'Model', value: modelLabel, sub: '+ BiLSTM · Attn' },
   ]
 
   return (
@@ -75,7 +77,7 @@ export default function ResultPage({ result, onReset }) {
                   fontFamily: "'Playfair Display', serif",
                   fontSize: 24,
                   fontWeight: 800,
-                  fontStyle: 'italic',
+
                   color: COLORS.text,
                 }}
               >
@@ -124,12 +126,13 @@ export default function ResultPage({ result, onReset }) {
             frameCount={FRAME_COUNT}
             analyzedCount={FRAME_COUNT}
             isFake={result.isFake}
+            attentionWeights={result.attentionWeights}
           />
         </div>
       </div>
 
       {/* Action buttons */}
-      <div style={{ display: 'flex', gap: 14, marginTop: 28 }}>
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 28 }}>
         <button
           onClick={handleAnalyzeAnother}
           style={{
@@ -152,28 +155,6 @@ export default function ResultPage({ result, onReset }) {
           }
         >
           Analyze Another
-        </button>
-        <button
-          style={{
-            fontFamily: "'Outfit', sans-serif",
-            fontSize: 14,
-            fontWeight: 600,
-            color: COLORS.textMuted,
-            background: 'rgba(255,255,255,0.03)',
-            border: `1px solid ${COLORS.borderSubtle}`,
-            borderRadius: 10,
-            padding: '12px 28px',
-            cursor: 'pointer',
-            transition: 'all 0.2s',
-          }}
-          onMouseEnter={(e) =>
-            (e.target.style.background = 'rgba(255,255,255,0.05)')
-          }
-          onMouseLeave={(e) =>
-            (e.target.style.background = 'rgba(255,255,255,0.03)')
-          }
-        >
-          Download Report
         </button>
       </div>
     </div>

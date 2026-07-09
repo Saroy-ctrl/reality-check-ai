@@ -129,7 +129,7 @@ export default function DropZone({ onFileSelect }) {
               alignItems: 'center',
             }}
           >
-            JPG · PNG · MP4 · MOV · AVI (Max 100MB)
+            JPG · PNG · MP4 · MOV · AVI (Max 500MB)
           </div>
         </div>
       </div>

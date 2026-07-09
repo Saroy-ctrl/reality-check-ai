@@ -1,4 +1,5 @@
 // src/App.jsx
+import { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthContext'
 import Navbar from './components/Navbar'
@@ -15,6 +16,14 @@ import FAQPage from './pages/FAQPage'
 import AboutPage from './pages/AboutPage'
 
 export default function App() {
+  const [file, setFile] = useState(null)
+  const [result, setResult] = useState(null)
+
+  const handleReset = () => {
+    setFile(null)
+    setResult(null)
+  }
+
   return (
     <Router>
       <AuthProvider>
@@ -32,7 +41,7 @@ export default function App() {
             path="/upload"
             element={
               <ProtectedRoute>
-                <UploadPage />
+                <UploadPage onFileSelect={setFile} />
               </ProtectedRoute>
             }
           />
@@ -40,7 +49,7 @@ export default function App() {
             path="/analysis"
             element={
               <ProtectedRoute>
-                <AnalysisPage />
+                <AnalysisPage file={file} onResult={setResult} />
               </ProtectedRoute>
             }
           />
@@ -48,7 +57,7 @@ export default function App() {
             path="/result"
             element={
               <ProtectedRoute>
-                <ResultPage />
+                <ResultPage result={result} onReset={handleReset} />
               </ProtectedRoute>
             }
           />
